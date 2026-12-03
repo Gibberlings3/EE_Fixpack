@@ -7,6 +7,24 @@ COPY_EXISTING ~ar0402.are~ ~override~
                         BOR BIT7)
 BUT_ONLY
 
+// fixing area type flags
+COPY_EXISTING ~ar0206.are~ ~override~
+              ~ar0207.are~ ~override~
+              ~ar0306c.are~ ~override~
+              ~ar0507.are~ ~override~
+              ~ar0613.are~ ~override~
+              ~ar0705.are~ ~override~
+              ~ar0800.are~ ~override~
+              ~ar1101.are~ ~override~
+              ~ar13en.are~ ~override~
+              ~ar13fd.are~ ~override~
+              ~ar13fy.are~ ~override~
+              ~ar1900.are~ ~override~
+              ~ar3015.are~ ~override~
+              ~ar3016.are~ ~override~
+  WRITE_SHORT 0x48 (THIS BAND BNOT BIT7)    // clear "Fortress of Regrets" location flag
+BUT_ONLY
+
 // fixing offsets
 COPY_EXISTING ~ar0501.are~ ~override~
   SET bytes = (LONG_AT 0xac) * 76 // # bytes of animation block
