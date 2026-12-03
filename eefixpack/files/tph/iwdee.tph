@@ -257,6 +257,7 @@ LAF include_script STR_VAR script = ~eefixpack/files/tph/a7/iwd_pickpocket.tph~ 
 LAF include_script STR_VAR script = ~eefixpack/files/tph/a7/iwd_luremaster.tph~ END // luremaster cutscene fixes
 LAF include_script STR_VAR script = ~eefixpack/files/tph/a7/iwd_ldd_shriekers.tph~ END // fixes shrieker behavior in Lower Dorn's Deep
 LAF include_script STR_VAR script = ~eefixpack/files/tph/a7/iwd_squirrels.tph~ END // fixes scripting of summoned squirrels in Easthaven (finale)
+LAF include_script STR_VAR script = ~eefixpack/files/tph/a7/iwd_follow_player1_fix.tph~ END // fixes combat scripts where enemies always locate and move to Player1
 
 // cyclops should trample a dead townsperson
 COPY_EXISTING ~ar1100.bcs~ ~override~

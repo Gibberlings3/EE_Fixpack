@@ -1,0 +1,124 @@
+// Fixes combat scripts where enemies automagically locate and move to Player1
+// Note:
+// That behavior is the result of an inaccurate conversion from the oIWD script
+// action "MoveToObject([PC][0.0.10000.10000])" which is able to locate
+// detectable party members anywhere on the map.
+// For IWDEE the action was converted to "MoveToObject(Player1)" which allows
+// enemies to locate Player1 even if the character is undetectable by any means.
+
+
+
+DEFINE_PATCH_FUNCTION a7#fix_move_to_player1
+RET result
+BEGIN
+  SET result = 0
+
+  SET offset = INDEX_BUFFER(~!See(\[PC\])[%WNL%]*THEN[%WNL%%TAB% ]*RESPONSE #100[%WNL%%TAB% ]*MoveToObject(Player1)~)
+  PATCH_IF (offset >= 0) BEGIN
+    // preparing fixed script block
+    SET block_start = RINDEX_BUFFER(CASE_SENSITIVE ~^IF$~ offset)
+    SET block_end = INDEX_BUFFER(CASE_SENSITIVE ~^END$~ offset) + 4
+    PATCH_IF (block_start >= 0 && block_end > block_start) BEGIN
+      READ_ASCII block_start block_template (block_end - block_start)
+      DELETE_BYTES block_start (block_end - block_start)
+      INNER_PATCH_SAVE block_template ~%block_template%~ BEGIN
+        SET pos = INDEX_BUFFER(CASE_SENSITIVE ~^THEN$~)
+        SPRINT triggers ~  OR(2)%LNL%  !StateCheck(Player1,STATE_INVISIBLE)%LNL%  !CheckStat(Myself,0,SEEINVISIBLE)%LNL%OR(2)%LNL%  CheckStat(Player1,0,SANCTUARY)%LNL%  !CheckStat(Myself,0,SEEINVISIBLE)%LNL%~
+        SET len = STRING_LENGTH ~%triggers%~
+        INSERT_BYTES pos len
+        WRITE_ASCIIE pos ~%triggers%~ (len)
+      END
+
+      // updating script
+      SPRINT search ~Player1~
+      SET offset = block_start
+      FOR (idx = 1; idx <= 6; ++idx) BEGIN
+        SPRINT replace ~Player%idx%~
+        INNER_PATCH_SAVE dst_block ~%block_template%~ BEGIN
+          REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~%search%~ ~%replace%~
+        END
+        SET len = STRING_LENGTH ~%dst_block%~
+        INSERT_BYTES offset len
+        WRITE_ASCIIE offset ~%dst_block%~ (len)
+        SET offset += len
+      END
+
+      SET result = 1
+    END
+  END
+END
+
+
+COPY_EXISTING ~4001lk.bcs~   ~override~
+              ~4001lmtr.bcs~ ~override~
+              ~bateam1m.bcs~ ~override~
+              ~bateam2m.bcs~ ~override~
+              ~bateam3m.bcs~ ~override~
+              ~bateam4m.bcs~ ~override~
+              ~bavex3.bcs~   ~override~
+              ~bcescort.bcs~ ~override~
+              ~bchstcmp.bcs~ ~override~
+              ~bcteam1.bcs~  ~override~
+              ~d3preapp.bcs~ ~override~
+              ~d4eldg.bcs~   ~override~
+              ~d4infmov.bcs~ ~override~
+              ~d4yumage.bcs~ ~override~
+              ~d5yxun.bcs~   ~override~
+              ~ducelm01.bcs~ ~override~
+              ~ducelm02.bcs~ ~override~
+              ~ducelm03.bcs~ ~override~
+              ~ducelm04.bcs~ ~override~
+              ~ducelm05.bcs~ ~override~
+              ~ducelm06.bcs~ ~override~
+              ~ducelm07.bcs~ ~override~
+              ~ducelm08.bcs~ ~override~
+              ~ducelm09.bcs~ ~override~
+              ~ducelm10.bcs~ ~override~
+              ~ducelm11.bcs~ ~override~
+              ~ducelm12.bcs~ ~override~
+              ~eebelhi1.bcs~ ~override~
+              ~eecycl3.bcs~  ~override~
+              ~effolpty.bcs~ ~override~
+              ~ehdamien.bcs~ ~override~
+              ~gnt1move.bcs~ ~override~
+              ~gnt2move.bcs~ ~override~
+              ~gnt3move.bcs~ ~override~
+              ~gnt4move.bcs~ ~override~
+              ~gnt5move.bcs~ ~override~
+              ~gnt6move.bcs~ ~override~
+              ~gnt7move.bcs~ ~override~
+              ~gnt8move.bcs~ ~override~
+              ~gnt9move.bcs~ ~override~
+              ~gnteam1m.bcs~ ~override~
+              ~gnteam2m.bcs~ ~override~
+              ~gnteam3m.bcs~ ~override~
+              ~gnteam4m.bcs~ ~override~
+              ~gnteam5m.bcs~ ~override~
+              ~gnteam6m.bcs~ ~override~
+              ~gnteam7m.bcs~ ~override~
+              ~gnteam8m.bcs~ ~override~
+              ~gnteam9m.bcs~ ~override~
+              ~gntrpb1.bcs~  ~override~
+              ~gntrpb2.bcs~  ~override~
+              ~gntrpm1.bcs~  ~override~
+              ~gntrpm1v.bcs~ ~override~
+              ~gntrpm2.bcs~  ~override~
+              ~ilentgol.bcs~ ~override~
+              ~kebehfol.bcs~ ~override~
+              ~lddrowcm.bcs~ ~override~
+              ~ldilair.bcs~  ~override~
+              ~ldilmad.bcs~  ~override~
+              ~ldkramge.bcs~ ~override~
+              ~lwemmrh.bcs~  ~override~
+              ~lwwarew.bcs~  ~override~
+              ~udlich1.bcs~  ~override~
+              ~udspneff.bcs~ ~override~
+              ~vslysan.bcs~  ~override~
+              ~vsyeti.bcs~   ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    LPF a7#fix_move_to_player1 RET result END
+    PATCH_IF (NOT result) BEGIN
+      PATCH_WARN ~WARNING: Could not patch %SOURCE_FILE%~
+    END
+  END
+BUT_ONLY
