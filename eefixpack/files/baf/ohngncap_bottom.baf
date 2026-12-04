@@ -1,0 +1,19 @@
+IF
+  Global("OHN_GNOLL_SCENE","LOCALS",0)
+  !StateCheck(Myself,STATE_REALLY_DEAD)
+  OR(3)
+    !Detect("OHNETTIN")
+    Dead("OHNGNEL1")
+    Dead("OHNGNEL2")
+  See([PC])
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    SetGlobal("OHN_GNOLL_SCENE","LOCALS",1)
+    ActionOverride("OHNETTIN",SelectWeaponAbility(SLOT_WEAPON1,0))
+    ActionOverride("OHNETTIN",Enemy())
+    ActionOverride("OHNGNEL1",Enemy())
+    ActionOverride("OHNGNEL2",Enemy())
+    Enemy()
+    SetInterrupt(TRUE)
+END
