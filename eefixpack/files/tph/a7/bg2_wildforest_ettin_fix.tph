@@ -1,0 +1,10 @@
+// On the Wild Forest map dispelling or killing the illusionary Ettin before
+// triggering the cutscene with the gnolls locks the game in cutscene mode.
+
+COPY_EXISTING ~ohngncap.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY ~!Dead("OHNETTIN")~ ~Detect("OHNETTIN")~
+  END
+BUT_ONLY
+
+EXTEND_BOTTOM ~ohngncap.bcs~ ~eefixpack/files/baf/ohngncap_bottom.baf~

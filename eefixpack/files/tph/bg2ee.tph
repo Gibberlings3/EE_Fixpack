@@ -217,6 +217,7 @@ LAF include_script STR_VAR script = ~eefixpack/files/tph/bdjoinxp.tph~ END      
 LAF include_script STR_VAR script = ~eefixpack/files/tph/ground_lightning.tph~ END // certain projectiles from ground traps cause crashes
 LAF include_script STR_VAR script = ~eefixpack/files/tph/a7/bg2_chapter6_scripts.tph~ END // improve chapter checks in creature spawning scripts
 LAF include_script STR_VAR script = ~eefixpack/files/tph/a7/bg2_neera_cutscene_fix.tph~ END // fix exploits in Neera's introduction cutscene
+LAF include_script STR_VAR script = ~eefixpack/files/tph/a7/bg2_wildforest_ettin_fix.tph~ END // fix edge case in the gnolls-and-illusionary-ettin event in the Wild Forest
 LAF include_script STR_VAR script = ~eefixpack/files/tph/bhaalspawn_innates_ai.tph~ END // ai scripting not accounting for bhaalspawn innates
 
 // fix misspelled resref
