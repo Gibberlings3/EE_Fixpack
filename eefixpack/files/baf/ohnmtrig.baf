@@ -1,0 +1,9 @@
+IF
+  AreaCheck("AR0500")
+  Global("OHN_TRIGGER_MER_INTRO","AR0500",0)
+  Detect([PC])
+THEN
+  RESPONSE #100
+    SetGlobal("OHN_TRIGGER_MER_INTRO","AR0500",1)
+    Continue()
+END

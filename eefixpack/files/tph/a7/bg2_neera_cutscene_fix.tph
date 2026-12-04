@@ -1,0 +1,35 @@
+// Neera's introduction cutscene in the Bridge District is triggered only if a
+// party member enters the visual range of Mereth.
+// Re-entering the Bridge District from the north or carefully approaching from
+// the south allows the player to kill involved characters with ranged attacks,
+// which may break cutscene execution.
+
+COPY_EXISTING ~ohnmeret.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY ~\(Global("OHN_MER_INTRO","LOCALS",0)\)[%WNL%%TAB% ]+\(Detect(\[PC\])\)~
+                      ~\1 OR(2) \2 Global("OHN_TRIGGER_MER_INTRO","AR0500",1)~
+  END
+BUT_ONLY
+
+OUTER_SET create_script = 0
+ACTION_FOR_EACH cre_resref IN ~ohnlanne~ ~ohnwarwi~ ~ohnellis~ BEGIN
+  COPY_EXISTING ~%cre_resref%.cre~ ~override~
+    READ_ASCII SCRIPT_OVERRIDE script_resref (8) NULL
+    PATCH_IF (NOT ~%script_resref%~ STR_EQ ~~ AND FILE_EXISTS_IN_GAME ~%script_resref%.bcs~) BEGIN
+      // patch existing script
+      PATCH_IF (NOT RESOURCE_CONTAINS ~%script_resref%.bcs~ ~OHN_TRIGGER_MER_INTRO~) BEGIN
+        INNER_ACTION BEGIN
+          EXTEND_TOP ~%script_resref%.bcs~ ~eefixpack/files/baf/ohnmtrig.baf~
+        END
+      END
+    END ELSE BEGIN
+      // assign new script
+      WRITE_ASCII SCRIPT_OVERRIDE ~ohnmtrig~ (8)
+      SET create_script = 1
+    END
+  BUT_ONLY
+END
+
+ACTION_IF (create_script) BEGIN
+  COMPILE ~eefixpack/files/baf/ohnmtrig.baf~
+END
