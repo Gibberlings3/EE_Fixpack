@@ -50,6 +50,15 @@ Saving Throw: 1/2
 
 This spell evaporates moisture from the bodies of every living creature within the area of effect, inflicting 1d8 damage per level of the caster. Affected creatures are allowed a Saving Throw vs. Spell for half damage. This spell will not harm party members.~
 
+// Stone to Flesh -scroll, SCRLPET.itm, incorrectly states range of 50-ft, should be 20-ft
+@10307=~This scroll will remove the effects of petrification from anyone afflicted by such an unfortunate condition. Simply approach the victim who has been turned to stone, read the scroll, and target the statue.
+
+STATISTICS:
+
+– Stone to Flesh
+  Range: 20 ft.
+  Area of Effect: 1 creature~
+
 // no change to the text, just added the REPUP sound reference
 @10468 = ~Your donation to the church was greatly appreciated, and your reputation has gone up by one point.~ [REPUP]
 

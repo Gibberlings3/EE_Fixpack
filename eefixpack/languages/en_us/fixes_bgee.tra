@@ -22,6 +22,19 @@ The audio file associated should be "[SURGN04]", not "[STORE06]".
 */
 @12434 = ~[THE SURGEON 4]~ [SURGN04]
 
+// Protection of Magic -scroll, SCRL07.itm, has wrong description incorrectly states range of 0-ft, should be 30-ft.
+@17283=~A Protection From Magic scroll invokes a very powerful, invisible globe of anti-magic in a 3-ft. radius from the target. No form of magic can pass into or out of it, but physical matter is not hindered. This will remove spell effects that the target is currently under. The effect is not permanent, however, and will wear off within 2 hours.
+
+STATISTICS:
+
+– Creates a globe of anti-magic around the target: Spells cannot be cast from the inside or to the outside of the globe, and all magical effects affecting the target are dispelled.
+  Range: 30 ft.
+  Area of Effect: 1 creature
+  Duration: 2 hours
+
+Requires:
+ 9 Intelligence~
+ 
 // copy-paste strref 17872 from bg2ee for this (missing move silently line)
 @17872 = ~This potion heightens the sensory perception of the drinker, which allows delicate tasks to be performed better. The effect is to make certain thieving skills more likely to succeed.
 
