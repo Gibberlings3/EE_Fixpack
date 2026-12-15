@@ -47,6 +47,10 @@ END ELSE ACTION_IF game_is_bg2ee BEGIN
     LPF ALTER_AREA_REGION INT_VAR cursor = 0 STR_VAR region_name = ~Icywater1~ END
 
   //COPY_EXISTING ~oh5500.are~ ~override~ // Silverdragons2? not visible
+  
+  COPY_EXISTING ~oh6000.are~ ~override~ // One trap in Wild Forest has incorrect Trap Detected value of 95, which causes symbol to show in mobile versions of game. Trap Detected value is corrected to 0.
+    LPF ALTER_AREA_REGION INT_VAR detected = 0 STR_VAR region_name = ~Ohnpltrp~ END
+  
   //COPY_EXISTING ~oh7000.are~ ~override~ // Deadendwithshades, Dragomirstops, Rodmessage, Rodhint not visible
   //COPY_EXISTING ~oh7100.are~ ~override~ // Hexxatmother, Mindflayers not visible
 
