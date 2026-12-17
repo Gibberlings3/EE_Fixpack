@@ -6,9 +6,6 @@ COPY ~eefixpack/files/cre/cdgtlb.cre~ ~override/cdgtlbtr.cre~
 
 COMPILE ~eefixpack/files/baf/cdgtlb.baf~
 
-// ground lightning trap regions (Firewine Ruins, Cloakwood mines,
-// Durlag's Tower): cast by the region at LastTrigger, retargeted to [PC]
-// because the spawned helper loses the region's LastTrigger
 COPY_EXISTING ~gtlb.bcs~ ~override~
   DECOMPILE_AND_PATCH BEGIN
     REPLACE_TEXTUALLY
@@ -18,7 +15,6 @@ COPY_EXISTING ~gtlb.bcs~ ~override~
       ActionOverride("cdgtlbtr",DestroySelf())~
   END
 
-// Durlag's Tower keystone urn traps: cast at [PC]
 COPY_EXISTING ~urntrap1.bcs~ ~override~
               ~urntrap2.bcs~ ~override~
               ~urntrap3.bcs~ ~override~
