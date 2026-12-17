@@ -6,25 +6,31 @@ COPY ~eefixpack/files/cre/cdgtlb.cre~ ~override/cdgtlbtr.cre~
 
 COMPILE ~eefixpack/files/baf/cdgtlb.baf~
 
-COPY_EXISTING ~gtlb.bcs~     ~override~
-              ~urntrap1.bcs~ ~override~
+// ground lightning trap regions (Firewine Ruins, Cloakwood mines,
+// Durlag's Tower): cast by the region at LastTrigger, retargeted to [PC]
+// because the spawned helper loses the region's LastTrigger
+COPY_EXISTING ~gtlb.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY
+      ~ForceSpell(LastTrigger,TRAP_LIGHTNING_BOLT)~
+      ~CreateCreatureObject("cdgtlbtr",Myself,0,0,0)
+      ActionOverride("cdgtlbtr",ReallyForceSpell([PC],TRAP_LIGHTNING_BOLT))
+      ActionOverride("cdgtlbtr",DestroySelf())~
+  END
+
+// Durlag's Tower keystone urn traps: cast at [PC]
+COPY_EXISTING ~urntrap1.bcs~ ~override~
               ~urntrap2.bcs~ ~override~
               ~urntrap3.bcs~ ~override~
               ~urntrap4.bcs~ ~override~
               ~urntrap5.bcs~ ~override~
               ~urntrap6.bcs~ ~override~
-  DECOMPILE_AND_PATCH BEGIN 
-    REPLACE_TEXTUALLY 
-      ~ForceSpell(\(\[PC\]\|LastTrigger\),TRAP_LIGHTNING_BOLT)~ 
-      ~CreateCreatureObject("cdgtlbtr",Myself,0,0,0) 
-      ActionOverride("cdgtlbtr",ReallyForceSpell(\1,TRAP_LIGHTNING_BOLT))
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY
+      ~ForceSpell(\[PC\],TRAP_LIGHTNING_BOLT)~
+      ~CreateCreatureObject("cdgtlbtr",Myself,0,0,0)
+      ActionOverride("cdgtlbtr",ReallyForceSpell([PC],TRAP_LIGHTNING_BOLT))
       ActionOverride("cdgtlbtr",DestroySelf())~
-    // LastTrigger resolves against the spawned helper once ActionOverride
-    // runs the cast there, and the helper has no LastTrigger, so gtlb.bcs
-    // would zap nobody; retarget [PC] like the urn traps.
-    REPLACE_TEXTUALLY 
-      ~ReallyForceSpell(LastTrigger,TRAP_LIGHTNING_BOLT)~ 
-      ~ReallyForceSpell([PC],TRAP_LIGHTNING_BOLT)~
   END
 
 COPY_EXISTING ~trpblack.bcs~ ~override~
