@@ -6,18 +6,26 @@ COPY ~eefixpack/files/cre/cdgtlb.cre~ ~override/cdgtlbtr.cre~
 
 COMPILE ~eefixpack/files/baf/cdgtlb.baf~
 
-COPY_EXISTING ~gtlb.bcs~     ~override~
-              ~urntrap1.bcs~ ~override~
+COPY_EXISTING ~gtlb.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY
+      ~ForceSpell(LastTrigger,TRAP_LIGHTNING_BOLT)~
+      ~CreateCreatureObject("cdgtlbtr",Myself,0,0,0)
+      ActionOverride("cdgtlbtr",ReallyForceSpell([PC],TRAP_LIGHTNING_BOLT))
+      ActionOverride("cdgtlbtr",DestroySelf())~
+  END
+
+COPY_EXISTING ~urntrap1.bcs~ ~override~
               ~urntrap2.bcs~ ~override~
               ~urntrap3.bcs~ ~override~
               ~urntrap4.bcs~ ~override~
               ~urntrap5.bcs~ ~override~
               ~urntrap6.bcs~ ~override~
-  DECOMPILE_AND_PATCH BEGIN 
-    REPLACE_TEXTUALLY 
-      ~ForceSpell(\(\[PC\]\|LastTrigger\),TRAP_LIGHTNING_BOLT)~ 
-      ~CreateCreatureObject("cdgtlbtr",Myself,0,0,0) 
-      ActionOverride("cdgtlbtr",ReallyForceSpell(\1,TRAP_LIGHTNING_BOLT))
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY
+      ~ForceSpell(\[PC\],TRAP_LIGHTNING_BOLT)~
+      ~CreateCreatureObject("cdgtlbtr",Myself,0,0,0)
+      ActionOverride("cdgtlbtr",ReallyForceSpell([PC],TRAP_LIGHTNING_BOLT))
       ActionOverride("cdgtlbtr",DestroySelf())~
   END
 
