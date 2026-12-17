@@ -18,4 +18,4 @@
 @108 = ~(missile)~
 @109 = ~\(Damage: \+[0-9]+\)~
 @110 = ~Damage type: Missile~
-
+@111 = ~The Party Has Gained An Item: Ring~ // Jukez, fix message when receiving Wardens Signet from Deck of Many Things.
