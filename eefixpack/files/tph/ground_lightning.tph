@@ -19,6 +19,12 @@ COPY_EXISTING ~gtlb.bcs~     ~override~
       ~CreateCreatureObject("cdgtlbtr",Myself,0,0,0) 
       ActionOverride("cdgtlbtr",ReallyForceSpell(\1,TRAP_LIGHTNING_BOLT))
       ActionOverride("cdgtlbtr",DestroySelf())~
+    // LastTrigger resolves against the spawned helper once ActionOverride
+    // runs the cast there, and the helper has no LastTrigger, so gtlb.bcs
+    // would zap nobody; retarget [PC] like the urn traps.
+    REPLACE_TEXTUALLY 
+      ~ReallyForceSpell(LastTrigger,TRAP_LIGHTNING_BOLT)~ 
+      ~ReallyForceSpell([PC],TRAP_LIGHTNING_BOLT)~
   END
 
 COPY_EXISTING ~trpblack.bcs~ ~override~
