@@ -171,6 +171,34 @@ It should be "southeast", not "south".
 
 Below this section, the page is torn and jagged, as if it has been ripped from its other half.~
 
+//Jukez, Pellan's Shield weight has been updated in BG2EE, description corrected to match item details, identified description
+@21314 = ~This dwarven-made shield was commissioned by Pellan of Tyr, a brash paladin known for unquestioning courage and an almost total lack of common sense. Upon hearing that a red dragon was ravaging the countryside, Pellan mounted his horse and rode off to do battle. As it happened, Pellan and his armor digested readily enough, but the shield gave the dragon severe stomach cramps. Subsequently coughed up, it lay in a hoard for years until retrieved by Pellan's son, a warrior who knew when to sneak.
+
+Superior craftsmanship is supplemented by a permanent lightness spell, which makes the shield very easy to wield.
+
+STATISTICS:
+
+Equipped abilities:
+– Armor Class: +3, an extra +1 vs. missile attacks
+
+Requires:
+ 10 Strength
+
+Weight: 10~
+
+//Jukez, Pellan's Shield weight has been updated in BG2EE, description corrected to match item details, unidentified description
+@21333 = ~A large shield inlaid with a golden griffin. This shield, also known as the kite or tower shield, is a massive metal shield reaching nearly from the chin to the toe of the user. It must be firmly fastened to the forearm and the shield hand must firmly grip it at all times. Naturally, this precludes use of the shield hand for anything but holding the body shield in place. Strangely enough, this shield feels unusually light for its size.
+
+STATISTICS:
+
+Equipped abilities:
+– Armor Class: +1, an extra +1 vs. missile attacks
+
+Requires:
+ 15 Strength
+
+Weight: 15~
+
 // archer's hit/damage bonuses change after level 18
 @25209 = ~ARCHER: The Archer is the epitome of skill with the bow—the ultimate marks<PRO_MANWOMAN>, able to make almost any shot, no matter how difficult. To become so skilled with the bow, the Archer has had to sacrifice some of <PRO_HISHER> proficiency with melee weapons and armor.
 
