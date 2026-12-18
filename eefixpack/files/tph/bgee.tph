@@ -1821,6 +1821,8 @@ WITH_SCOPE BEGIN
   LAF "remove_redundant_effects" END
 END
 
+INCLUDE ~eefixpack/files/tph/jukezbg/bgee_scrl_spl_strref_fixes.tph~ // BGEE and SOD Scroll and Spell StringRef corrections
+
 LAF include_script STR_VAR script = ~eefixpack/files/lib/cd_effect_batches_functions.tpa~ END         // function for effect batches
 LAF include_script STR_VAR script = ~eefixpack/files/lib/cd_effect_batches_arrays_bg_bg2_iwd.tpa~ END // array definitions for effect batches
 LAF include_script STR_VAR script = ~eefixpack/files/tph/tbd_vfx_removal_bg.tph~ END                  // use effect batches to remove vfx from effects which have been removed

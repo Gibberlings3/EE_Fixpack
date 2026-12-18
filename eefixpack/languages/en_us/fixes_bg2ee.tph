@@ -8,6 +8,7 @@ WITH_TRA ~eefixpack/languages/en_us/fixes_bg2ee.tra~ BEGIN STRING_SET
   7530 @7530
   7531 @7531
   7680 @7680
+  10307 @10307
   10468 @10468
   11015 @11015
   11195 @11195
@@ -24,6 +25,8 @@ WITH_TRA ~eefixpack/languages/en_us/fixes_bg2ee.tra~ BEGIN STRING_SET
   17788 @17788
   19686 @19686
   19723 @19723
+  21314 @21314
+  21333 @21333
   25209 @25209
   22832 @22832
   25308 @25308

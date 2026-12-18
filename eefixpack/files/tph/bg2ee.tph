@@ -1591,6 +1591,10 @@ COPY_EXISTING ~spwi311.spl~ ~override~ // arcane pfnm
   LPF CLONE_EFFECT INT_VAR multi_match = 1 match_opcode = 83 parameter2 = 313 END // 1dart01
   LPF CLONE_EFFECT INT_VAR multi_match = 1 match_opcode = 83 parameter2 = 309 END // 1dagg05
   LPF CLONE_EFFECT INT_VAR multi_match = 1 match_opcode = 83 parameter2 =   9 END // generic throwing axe
+  
+//Jukez, fix message when receiving Wardens Signet from Deck of Many Things.
+COPY_EXISTING ~SPIN621.SPL~ ~override~
+	LPF ALTER_SPELL_EFFECT INT_VAR opcode = 139 parameter1 = RESOLVE_STR_REF (@111) END BUT_ONLY
 
 /////                                                  \\\\\
 ///// projectile fixes                                 \\\\\

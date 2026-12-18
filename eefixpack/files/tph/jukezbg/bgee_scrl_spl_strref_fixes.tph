@@ -1,0 +1,208 @@
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////																											  ////
+//// BGEE and SOD Scroll and Spell StringRef corrections														  ////
+////																											  ////
+//// Original BG1 TotSC used partly different spell mechanics than BG2 did later on. With Enhanced Edition, 	  ////
+//// BG2EE spells were introduced to BGEE as well. Edited spell mechanics descriptions were introduced in BGEE	  ////	
+//// dialog.tlk -file as new StringRefs, and these new StringRefs were linked to updated spells in game.		  ////
+////																											  ////
+//// However, these new BG2EE spell description StringRefs in dialog.tlk -file were not linked to respective mage ////
+//// scrolls, priest scrolls, and five mage spells.																  ////
+////																											  ////
+//// For most of the scrolls and spells, the mechanics and descriptions have not been changed between TotSC and	  ////
+//// BG2EE, but there are, however, spells where there were either smaller or larger changes in spell mechanics	  ////
+//// and descriptions. 																							  ////
+////																											  ////
+//// This fix harmonizes all spell scrolls and spells to get their descriptions, and identified names			  ////
+//// from same StringRefs in BGEE dialog.tlk.																	  ////
+////																						 					  ////
+//// This fix only patches mage scrolls level 1 - 5, since those are the only mage spell scrolls available in	  ////
+//// BGEE and SOD. BGEE has introduced mage spells up-to 9th level spells to game, but scrolls for those		  ////
+//// spells are not available in game.																			  ////
+////																											  ////
+//// This fix only patches mage spells level 1 - 5, since those are the only spells available in				  ////
+//// BGEE and SOD. BGEE has introduced mage spells up-to 9th level spells to game, but those are not			  ////
+//// available to players, and spell descriptions in those added spells are correctly linked to new				  ////
+//// StringRefs anyway.																							  ////
+////																											  ////
+//// This fix only patches priest scrolls level 4 - 7 that are available in game.								  ////
+////																											  ////
+//// No changes to dialog.tlk -file are done in this fix.														  ////
+////																											  ////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+ACTION_IF GAME_IS ~bgee~ BEGIN
+// *******************************************************************************************************	//
+
+	// ************************************ Mage Scrolls *************************************************	//
+	// *****************************Identified Description 	strref	Identified Name	strref ***************	// Spell name
+
+	// LEVEL 1 //
+	COPY_EXISTING ~SCRL5U.ITM~ ~override~ WRITE_LONG 0x54 	26375	WRITE_LONG 0x0c	26374	BUT_ONLY		// Reflected Image
+	COPY_EXISTING ~SCRL66.ITM~ ~override~ WRITE_LONG 0x54 	26345	WRITE_LONG 0x0c	26344	BUT_ONLY		// Grease
+	COPY_EXISTING ~SCRL67.ITM~ ~override~ WRITE_LONG 0x54 	26347	WRITE_LONG 0x0c	26346	BUT_ONLY		// Armor
+	COPY_EXISTING ~SCRL68.ITM~ ~override~ WRITE_LONG 0x54 	26091	WRITE_LONG 0x0c	26349	BUT_ONLY		// Burning Hands
+	COPY_EXISTING ~SCRL69.ITM~ ~override~ WRITE_LONG 0x54 	25909	WRITE_LONG 0x0c	25908	BUT_ONLY		// Charm Person
+	COPY_EXISTING ~SCRL6D.ITM~ ~override~ WRITE_LONG 0x54 	26376	WRITE_LONG 0x0c	25831	BUT_ONLY		// Find Familiar
+	COPY_EXISTING ~SCRL70.ITM~ ~override~ WRITE_LONG 0x54 	26350	WRITE_LONG 0x0c	26071	BUT_ONLY		// Color Spray
+	COPY_EXISTING ~SCRL71.ITM~ ~override~ WRITE_LONG 0x54 	26353	WRITE_LONG 0x0c	26352	BUT_ONLY		// Blindness
+	COPY_EXISTING ~SCRL72.ITM~ ~override~ WRITE_LONG 0x54 	26355	WRITE_LONG 0x0c	26354	BUT_ONLY		// Friends
+	COPY_EXISTING ~SCRL73.ITM~ ~override~ WRITE_LONG 0x54 	26358	WRITE_LONG 0x0c	26357	BUT_ONLY		// Protection From Petrification
+	COPY_EXISTING ~SCRL75.ITM~ ~override~ WRITE_LONG 0x54 	26361	WRITE_LONG 0x0c	26360	BUT_ONLY		// Identify
+	COPY_EXISTING ~SCRL76.ITM~ ~override~ WRITE_LONG 0x54 	26363	WRITE_LONG 0x0c	26362	BUT_ONLY		// Infravision
+	COPY_EXISTING ~SCRL77.ITM~ ~override~ WRITE_LONG 0x54 	25941	WRITE_LONG 0x0c	25940	BUT_ONLY		// Magic Missile
+	COPY_EXISTING ~SCRL78.ITM~ ~override~ /***No update needed**/	WRITE_LONG 0x0c	12023	BUT_ONLY		// Protection From Evil
+	COPY_EXISTING ~SCRL79.ITM~ ~override~ WRITE_LONG 0x54 	26367	WRITE_LONG 0x0c	26366	BUT_ONLY		// Shield
+	COPY_EXISTING ~SCRL80.ITM~ ~override~ WRITE_LONG 0x54 	26370	WRITE_LONG 0x0c	26369	BUT_ONLY		// Shocking Grasp
+	COPY_EXISTING ~SCRL81.ITM~ ~override~ WRITE_LONG 0x54 	26041	WRITE_LONG 0x0c	26040	BUT_ONLY		// Sleep
+	COPY_EXISTING ~SCRL82.ITM~ ~override~ WRITE_LONG 0x54 	26373	WRITE_LONG 0x0c	26372	BUT_ONLY		// Chill Touch
+	COPY_EXISTING ~SCRL83.ITM~ ~override~ WRITE_LONG 0x54 	25860	WRITE_LONG 0x0c	25859	BUT_ONLY		// Chromatic Orb
+	COPY_EXISTING ~SCRL84.ITM~ ~override~ WRITE_LONG 0x54 	25893	WRITE_LONG 0x0c	25892	BUT_ONLY		// Larloch's Minor Drain
+	COPY_EXISTING ~SCRLA6.ITM~ ~override~ WRITE_LONG 0x54 	26380	WRITE_LONG 0x0c	26379	BUT_ONLY		// Spook
+
+	// LEVEL 2 //					
+	COPY_EXISTING ~SCRL1B.ITM~ ~override~ WRITE_LONG 0x54 	26397	WRITE_LONG 0x0c	26105	BUT_ONLY		// Agannazar's Scorcher
+	COPY_EXISTING ~SCRL1C.ITM~ ~override~ WRITE_LONG 0x54 	26399	WRITE_LONG 0x0c	26398	BUT_ONLY		// Ghoul Touch
+	COPY_EXISTING ~SCRL3G.ITM~ ~override~ WRITE_LONG 0x54 	26401	WRITE_LONG 0x0c	26400	BUT_ONLY		// Vocalize
+	COPY_EXISTING ~SCRL6E.ITM~ ~override~ WRITE_LONG 0x54 	26404	WRITE_LONG 0x0c	26403	BUT_ONLY		// Power Word, Sleep
+	COPY_EXISTING ~SCRL85.ITM~ ~override~ WRITE_LONG 0x54 	26381	WRITE_LONG 0x0c	26077	BUT_ONLY		// Blur
+  ///************ ~SCRL86.ITM~ 	No update needed, original string is correct in BGEE **************/		// (Detect Evil)
+	COPY_EXISTING ~SCRL87.ITM~ ~override~ WRITE_LONG 0x54 	26383	WRITE_LONG 0x0c	26382	BUT_ONLY		// Detect Invisibility
+	COPY_EXISTING ~SCRL89.ITM~ ~override~ WRITE_LONG 0x54 	25895	WRITE_LONG 0x0c	25894	BUT_ONLY		// Horror
+	COPY_EXISTING ~SCRL90.ITM~ ~override~ WRITE_LONG 0x54 	25667	WRITE_LONG 0x0c	25906	BUT_ONLY		// Invisibility
+	COPY_EXISTING ~SCRL91.ITM~ ~override~ WRITE_LONG 0x54 	26385	WRITE_LONG 0x0c	26384	BUT_ONLY		// Knock
+	COPY_EXISTING ~SCRL92.ITM~ ~override~ WRITE_LONG 0x54 	26387	WRITE_LONG 0x0c	26154	BUT_ONLY		// Know Alignment
+	COPY_EXISTING ~SCRL93.ITM~ ~override~ WRITE_LONG 0x54 	26389	WRITE_LONG 0x0c	26388	BUT_ONLY		// Luck
+	COPY_EXISTING ~SCRL94.ITM~ ~override~ WRITE_LONG 0x54 	26392	WRITE_LONG 0x0c	26391	BUT_ONLY		// Resist Fear
+	COPY_EXISTING ~SCRL95.ITM~ ~override~ WRITE_LONG 0x54 	26394	WRITE_LONG 0x0c	26393	BUT_ONLY		// Melf's Acid Arrow
+	COPY_EXISTING ~SCRL96.ITM~ ~override~ WRITE_LONG 0x54 	26395	WRITE_LONG 0x0c	25959	BUT_ONLY		// Mirror Image
+	COPY_EXISTING ~SCRL97.ITM~ ~override~ WRITE_LONG 0x54 	26396	WRITE_LONG 0x0c	26074	BUT_ONLY		// Stinking Cloud
+	COPY_EXISTING ~SCRL98.ITM~ ~override~ WRITE_LONG 0x54 	26015	WRITE_LONG 0x0c	26014	BUT_ONLY		// Strength
+	COPY_EXISTING ~SCRL99.ITM~ ~override~ WRITE_LONG 0x54 	25865	WRITE_LONG 0x0c	25864	BUT_ONLY		// Web
+	COPY_EXISTING ~SCRLA2.ITM~ ~override~ WRITE_LONG 0x54 	26409	WRITE_LONG 0x0c	26408	BUT_ONLY		// Deafness
+	COPY_EXISTING ~SCRLA3.ITM~ ~override~ WRITE_LONG 0x54 	26411	WRITE_LONG 0x0c	26410	BUT_ONLY		// Glitterdust
+	COPY_EXISTING ~SCRLAI.ITM~ ~override~ WRITE_LONG 0x54 	26406	WRITE_LONG 0x0c	26405	BUT_ONLY		// Ray of Enfeeblement
+
+	// LEVEL 3 //					
+	COPY_EXISTING ~SCRL1D.ITM~ ~override~ WRITE_LONG 0x54 	26416	WRITE_LONG 0x0c	26415	BUT_ONLY		// Clairvoyance
+	COPY_EXISTING ~SCRL1E.ITM~ ~override~ WRITE_LONG 0x54 	26443	WRITE_LONG 0x0c	25819	BUT_ONLY		// Dispel Magic
+	COPY_EXISTING ~SCRL1F.ITM~ ~override~ WRITE_LONG 0x54 	26419	WRITE_LONG 0x0c	26418	BUT_ONLY		// Flame Arrow
+	COPY_EXISTING ~SCRL1G.ITM~ ~override~ WRITE_LONG 0x54 	25964	WRITE_LONG 0x0c	25963	BUT_ONLY		// Fireball
+	COPY_EXISTING ~SCRL1H.ITM~ ~override~ WRITE_LONG 0x54 	25687	WRITE_LONG 0x0c	26018	BUT_ONLY		// Haste
+	COPY_EXISTING ~SCRL1I.ITM~ ~override~ WRITE_LONG 0x54 	26420	WRITE_LONG 0x0c	26106	BUT_ONLY		// Hold Person
+  ///************ ~SCRL1J.ITM~ 	No update needed, already uses corrected string *******************/		// (Invisibility, 10' Radius)
+	COPY_EXISTING ~SCRL1K.ITM~ ~override~ WRITE_LONG 0x54 	25867	WRITE_LONG 0x0c	25852	BUT_ONLY		// Lightning Bolt
+	COPY_EXISTING ~SCRL1L.ITM~ ~override~ WRITE_LONG 0x54 	26422	WRITE_LONG 0x0c	26336	BUT_ONLY		// Monster Summoning I
+	COPY_EXISTING ~SCRL1M.ITM~ ~override~ WRITE_LONG 0x54 	25957	WRITE_LONG 0x0c	26423	BUT_ONLY		// Non-Detection
+	COPY_EXISTING ~SCRL1N.ITM~ ~override~ WRITE_LONG 0x54 	26334	WRITE_LONG 0x0c	26333	BUT_ONLY		// Protection From Normal Missiles
+	COPY_EXISTING ~SCRL1O.ITM~ ~override~ WRITE_LONG 0x54 	26425	WRITE_LONG 0x0c	26103	BUT_ONLY		// Slow
+	COPY_EXISTING ~SCRL1P.ITM~ ~override~ WRITE_LONG 0x54 	26427	WRITE_LONG 0x0c	26426	BUT_ONLY		// Skull Trap
+	COPY_EXISTING ~SCRL1Q.ITM~ ~override~ WRITE_LONG 0x54 	25897	WRITE_LONG 0x0c	25896	BUT_ONLY		// Vampiric Touch
+  ///************ ~SCRL1R.ITM~ 	No update needed, original string is correct in BGEE **************/		// (Wraithform)
+  ///************ ~SCRL1R.ITM~ 	No update needed, original string is correct in BGEE **************/		// (Dire Charm)
+	COPY_EXISTING ~SCRL1T.ITM~ ~override~ WRITE_LONG 0x54 	26430	WRITE_LONG 0x0c	26429	BUT_ONLY		// Ghost Armor
+	COPY_EXISTING ~SCRL5Z.ITM~ ~override~ WRITE_LONG 0x54 	25964	WRITE_LONG 0x0c	25963	BUT_ONLY		// Fireball
+	COPY_EXISTING ~SCRL6G.ITM~ ~override~ WRITE_LONG 0x54 	26331	WRITE_LONG 0x0c	26330	BUT_ONLY		// Minor Spell Deflection
+	COPY_EXISTING ~SCRL6H.ITM~ ~override~ WRITE_LONG 0x54 	26431	WRITE_LONG 0x0c	26169	BUT_ONLY		// Protection From Fire
+	COPY_EXISTING ~SCRL6I.ITM~ ~override~ WRITE_LONG 0x54 	26433	WRITE_LONG 0x0c	26432	BUT_ONLY		// Protection From Cold
+	COPY_EXISTING ~SCRL6J.ITM~ ~override~ WRITE_LONG 0x54 	26436	WRITE_LONG 0x0c	26435	BUT_ONLY		// Spell Thrust
+	COPY_EXISTING ~SCRL6K.ITM~ ~override~ WRITE_LONG 0x54 	26439	WRITE_LONG 0x0c	26438	BUT_ONLY		// Detect Illusion
+	COPY_EXISTING ~SCRL6L.ITM~ ~override~ WRITE_LONG 0x54 	26440	WRITE_LONG 0x0c	25855	BUT_ONLY		// Hold Undead
+	COPY_EXISTING ~SCRLA5.ITM~ ~override~ WRITE_LONG 0x54 	26442	WRITE_LONG 0x0c	26441	BUT_ONLY		// Melf's Minute Meteors
+	COPY_EXISTING ~SCRLA7.ITM~ ~override~ WRITE_LONG 0x54 	25899	WRITE_LONG 0x0c	26417	BUT_ONLY		// Remove Magic
+
+	// LEVEL 4 //					
+	COPY_EXISTING ~SCRL1U.ITM~ ~override~ WRITE_LONG 0x54 	26444	WRITE_LONG 0x0c	25968	BUT_ONLY		// Confusion
+	COPY_EXISTING ~SCRL1W.ITM~ ~override~ WRITE_LONG 0x54 	25701	WRITE_LONG 0x0c	25700	BUT_ONLY		// Fire Shield (Blue)
+	COPY_EXISTING ~SCRL1X.ITM~ ~override~ WRITE_LONG 0x54 	25981	WRITE_LONG 0x0c	26447	BUT_ONLY		// Ice Storm
+	COPY_EXISTING ~SCRL1Y.ITM~ ~override~ WRITE_LONG 0x54 	25869	WRITE_LONG 0x0c	25868	BUT_ONLY		// Improved Invisibility
+	COPY_EXISTING ~SCRL1Z.ITM~ ~override~ WRITE_LONG 0x54 	26449	WRITE_LONG 0x0c	26448	BUT_ONLY		// Minor Globe of Invulnerability
+	COPY_EXISTING ~SCRL2A.ITM~ ~override~ WRITE_LONG 0x54 	26450	WRITE_LONG 0x0c	26339	BUT_ONLY		// Monster Summoning II
+	COPY_EXISTING ~SCRL2B.ITM~ ~override~ WRITE_LONG 0x54 	25955	WRITE_LONG 0x0c	25954	BUT_ONLY		// Stoneskin
+	COPY_EXISTING ~SCRL5G.ITM~ ~override~ WRITE_LONG 0x54 	26454	WRITE_LONG 0x0c	26172	BUT_ONLY		// Remove Curse
+	COPY_EXISTING ~SCRL5H.ITM~ ~override~ WRITE_LONG 0x54 	26456	WRITE_LONG 0x0c	26455	BUT_ONLY		// Emotion: Hopelessness
+	COPY_EXISTING ~SCRL5I.ITM~ ~override~ WRITE_LONG 0x54 	25937	WRITE_LONG 0x0c	26457	BUT_ONLY		// Greater Malison
+	COPY_EXISTING ~SCRL5J.ITM~ ~override~ WRITE_LONG 0x54 	26028	WRITE_LONG 0x0c	26027	BUT_ONLY		// Otiluke's Resilient Sphere
+	COPY_EXISTING ~SCRL5K.ITM~ ~override~ WRITE_LONG 0x54 	26460	WRITE_LONG 0x0c	26459	BUT_ONLY		// Spirit Armor
+	COPY_EXISTING ~SCRL5L.ITM~ ~override~ WRITE_LONG 0x54 	25926	WRITE_LONG 0x0c	26057	BUT_ONLY		// Polymorph Other
+	COPY_EXISTING ~SCRL5M.ITM~ ~override~ WRITE_LONG 0x54 	26462	WRITE_LONG 0x0c	26461	BUT_ONLY		// Polymorph Self
+  ///************ ~SCRL6F.ITM~ 	No update needed, already uses correct string *********************//		// (Teleport Field)
+	COPY_EXISTING ~SCRL6M.ITM~ ~override~ WRITE_LONG 0x54 	26466	WRITE_LONG 0x0c	26465	BUT_ONLY		// Enchanted Weapon
+	COPY_EXISTING ~SCRL6N.ITM~ ~override~ WRITE_LONG 0x54 	26327	WRITE_LONG 0x0c	26326	BUT_ONLY		// Fire Shield (Red)
+	COPY_EXISTING ~SCRL6O.ITM~ ~override~ WRITE_LONG 0x54 	26468	WRITE_LONG 0x0c	26467	BUT_ONLY		// Secret Word
+	COPY_EXISTING ~SCRL6P.ITM~ ~override~ WRITE_LONG 0x54 	26470	WRITE_LONG 0x0c	26469	BUT_ONLY		// Minor Sequencer
+	COPY_EXISTING ~SCRL6R.ITM~ ~override~ WRITE_LONG 0x54 	26476	WRITE_LONG 0x0c	26475	BUT_ONLY		// Spider Spawn
+	COPY_EXISTING ~SCRLA1.ITM~ ~override~ WRITE_LONG 0x54 	26478	WRITE_LONG 0x0c	26477	BUT_ONLY		// Wizard Eye
+	COPY_EXISTING ~SCRLA8.ITM~ ~override~ WRITE_LONG 0x54 	26452	WRITE_LONG 0x0c	26451	BUT_ONLY		// Contagion
+	COPY_EXISTING ~SCRLAJ.ITM~ ~override~ WRITE_LONG 0x54 	26223	WRITE_LONG 0x0c	26222	BUT_ONLY		// Farsight
+
+	// LEVEL 5 //					
+	COPY_EXISTING ~SCRL2D.ITM~ ~override~ WRITE_LONG 0x54 	26490	WRITE_LONG 0x0c	26489	BUT_ONLY		// Animate Dead
+	COPY_EXISTING ~SCRL2E.ITM~ ~override~ WRITE_LONG 0x54 	26491	WRITE_LONG 0x0c	25927	BUT_ONLY		// Cloudkill
+	COPY_EXISTING ~SCRL2F.ITM~ ~override~ WRITE_LONG 0x54 	26493	WRITE_LONG 0x0c	26492	BUT_ONLY		// Cone of Cold
+	COPY_EXISTING ~SCRL2G.ITM~ ~override~ WRITE_LONG 0x54 	26495	WRITE_LONG 0x0c	26494	BUT_ONLY		// Monster Summoning III
+	COPY_EXISTING ~SCRL2H.ITM~ ~override~ WRITE_LONG 0x54 	26497	WRITE_LONG 0x0c	26496	BUT_ONLY		// Shadow Door
+	COPY_EXISTING ~SCRL5N.ITM~ ~override~ WRITE_LONG 0x54 	26498	WRITE_LONG 0x0c	26035	BUT_ONLY		// Domination
+	COPY_EXISTING ~SCRL5O.ITM~ ~override~ WRITE_LONG 0x54 	26500	WRITE_LONG 0x0c	26499	BUT_ONLY		// Hold Monster
+	COPY_EXISTING ~SCRL5P.ITM~ ~override~ WRITE_LONG 0x54 	25872	WRITE_LONG 0x0c	25871	BUT_ONLY		// Chaos
+	COPY_EXISTING ~SCRL5Q.ITM~ ~override~ WRITE_LONG 0x54 	26502	WRITE_LONG 0x0c	26501	BUT_ONLY		// Feeblemind
+	COPY_EXISTING ~SCRL5T.ITM~ ~override~ WRITE_LONG 0x54 	26511	WRITE_LONG 0x0c	26510	BUT_ONLY		// Protection From Electricity
+	COPY_EXISTING ~SCRL6S.ITM~ ~override~ WRITE_LONG 0x54 	26504	WRITE_LONG 0x0c	26503	BUT_ONLY		// Spell Immunity
+	COPY_EXISTING ~SCRL6T.ITM~ ~override~ WRITE_LONG 0x54 	26506	WRITE_LONG 0x0c	26505	BUT_ONLY		// Protection From Normal Weapons
+	COPY_EXISTING ~SCRL6U.ITM~ ~override~ WRITE_LONG 0x54 	26514	WRITE_LONG 0x0c	26513	BUT_ONLY		// Breach
+	COPY_EXISTING ~SCRL6V.ITM~ ~override~ WRITE_LONG 0x54 	26515	WRITE_LONG 0x0c	26084	BUT_ONLY		// Lower Resistance
+	COPY_EXISTING ~SCRL6W.ITM~ ~override~ WRITE_LONG 0x54 	26529	WRITE_LONG 0x0c	26528	BUT_ONLY		// Oracle
+	COPY_EXISTING ~SCRL6X.ITM~ ~override~ WRITE_LONG 0x54 	26531	WRITE_LONG 0x0c	26530	BUT_ONLY		// Conjure Lesser Fire Elemental
+	COPY_EXISTING ~SCRL6Y.ITM~ ~override~ WRITE_LONG 0x54 	26533	WRITE_LONG 0x0c	26532	BUT_ONLY		// Protection From Acid
+	COPY_EXISTING ~SCRL6Z.ITM~ ~override~ WRITE_LONG 0x54 	26536	WRITE_LONG 0x0c	26535	BUT_ONLY		// Phantom Blade
+	COPY_EXISTING ~SCRL7B.ITM~ ~override~ WRITE_LONG 0x54 	26541	WRITE_LONG 0x0c	26540	BUT_ONLY		// Conjure Lesser Air Elemental
+	COPY_EXISTING ~SCRL7C.ITM~ ~override~ WRITE_LONG 0x54 	26543	WRITE_LONG 0x0c	26542	BUT_ONLY		// Conjure Lesser Earth Elemental
+	COPY_EXISTING ~SCRL7D.ITM~ ~override~ WRITE_LONG 0x54 	26544	WRITE_LONG 0x0c	26058	BUT_ONLY		// Minor Spell Turning
+	COPY_EXISTING ~SCRL8X.ITM~ ~override~ WRITE_LONG 0x54 	26538	WRITE_LONG 0x0c	26537	BUT_ONLY		// Spell Shield
+	COPY_EXISTING ~SCRLAL.ITM~ ~override~ WRITE_LONG 0x54 	26547	WRITE_LONG 0x0c	26546	BUT_ONLY		// Sunfire
+
+
+	// ************************************ Mage Spells **************************************************	//
+	// ********************************** Spell Description	strref	***	Spell Name	strref ***************	// Spell name
+
+	// LEVEL 1 //					
+	COPY_EXISTING ~SPWI104.SPL~ ~override~ WRITE_LONG 0x50 	25909	WRITE_LONG 0x08	25908	BUT_ONLY		// Charm Person
+	COPY_EXISTING ~SPWI112.SPL~ ~override~ WRITE_LONG 0x50 	25941	WRITE_LONG 0x08	25940	BUT_ONLY		// Magic Missile
+	COPY_EXISTING ~SPWI118.SPL~ ~override~ WRITE_LONG 0x50 	25860	WRITE_LONG 0x08	25859	BUT_ONLY		// Chromatic Orb
+
+	// LEVEL 2 //
+	COPY_EXISTING ~SPWI202.SPL~ ~override~ /***No update needed**/	WRITE_LONG 0x08	13032	BUT_ONLY		// Detect Evil
+
+	// LEVEL 3 //					
+	COPY_EXISTING ~SPWI314.SPL~ ~override~ WRITE_LONG 0x50 	25897	WRITE_LONG 0x08	25896	BUT_ONLY		// Vampiric Touch
+
+	// LEVEL 4 //					
+	COPY_EXISTING ~SPWI415.SPL~ ~override~ WRITE_LONG 0x50 	25926	WRITE_LONG 0x08	26057	BUT_ONLY		// Polymorph Other
+
+
+	// ************************************ Priest Scrolls ***********************************************	//
+	// **************************** Identified Description	strref	Identified Name		strref ***********	// Spell name
+
+	// LEVEL 4 //		
+	COPY_EXISTING ~SCRL56.ITM~	~override~ WRITE_LONG 0x54 	26093	WRITE_LONG 0x0c 	26092	BUT_ONLY	// Cure Serious Wounds
+	COPY_EXISTING ~SCRL58.ITM~	~override~ WRITE_LONG 0x54 	26201	WRITE_LONG 0x0c 	26200	BUT_ONLY	// Free Action
+	COPY_EXISTING ~SCRL59.ITM~	~override~ WRITE_LONG 0x54 	26203	WRITE_LONG 0x0c 	26202	BUT_ONLY	// Neutralize Poison
+	COPY_EXISTING ~SCRL5A.ITM~	~override~ WRITE_LONG 0x54 	26205	WRITE_LONG 0x0c 	26204	BUT_ONLY	// Mental Domination
+	COPY_EXISTING ~SCRL5B.ITM~	~override~ WRITE_LONG 0x54 	26208	WRITE_LONG 0x0c 	26207	BUT_ONLY	// Defensive Harmony
+	COPY_EXISTING ~SCRL5C.ITM~	~override~ WRITE_LONG 0x54 	26210	WRITE_LONG 0x0c 	26209	BUT_ONLY	// Protection From Lightning
+  ///************ ~SCRL5D.ITM~ 	StringRefs have already been fixed in fixpack by Luke *****************/	// (Protection From Evil, 10' Radius)
+
+	// LEVEL 5 //		
+	COPY_EXISTING ~SCRL5E.ITM~	~override~ WRITE_LONG 0x54 	26237	WRITE_LONG 0x0c 	26236	BUT_ONLY	// Champion's Strength
+	COPY_EXISTING ~SCRL5F.ITM~	~override~ WRITE_LONG 0x54 	26239	WRITE_LONG 0x0c 	26238	BUT_ONLY	// Chaotic Commands
+	COPY_EXISTING ~SCRL61.ITM~	~override~ WRITE_LONG 0x54 	26231	WRITE_LONG 0x0c 	26230	BUT_ONLY	// Cure Critical Wounds
+	COPY_EXISTING ~SCRL62.ITM~	~override~ WRITE_LONG 0x54 	25966	WRITE_LONG 0x0c 	26004	BUT_ONLY	// Flame Strike
+	COPY_EXISTING ~SCRL63.ITM~	~override~ WRITE_LONG 0x54 	26233	WRITE_LONG 0x0c 	26232	BUT_ONLY	// Raise Dead
+
+	// LEVEL 7 //		
+	COPY_EXISTING ~RESTORE.ITM~	~override~ WRITE_LONG 0x54 	26311	WRITE_LONG 0x0c 	26310	BUT_ONLY	// Greater Restoration
+
+// ***************************************************************************************************************	//
+END
