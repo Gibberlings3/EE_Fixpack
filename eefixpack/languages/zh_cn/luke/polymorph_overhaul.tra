@@ -6,7 +6,7 @@
 IWD:EE, @40313: This is used for both the druid shapeshift and the mage shapechange. A new text string should be created for the Shapechange version.
 Notably, "The Druid is healed 12 Hit Points after using this ability." should be missing in the mage shapechange
 */
-@2 = "变形：水元素
+@2 = 变形：水元素
 
 力量：18
 敏捷：14
@@ -23,6 +23,6 @@ Notably, "The Druid is healed 12 Hit Points after using this ability." should be
 –挥砍抗性：75%
 –钝击抗性：75%
 –穿刺抗性：75%
-–远程抗性：75%"
+–远程抗性：75%
 
-@3 = "吞噬脑部"
+@3 = 吞噬大脑
