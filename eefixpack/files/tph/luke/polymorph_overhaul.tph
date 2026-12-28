@@ -17,6 +17,7 @@
 //// **SPINHUMR.SPL** (actual Natural Form ability)
 //// - `op177, resource="SPINHUMW"`
 //// - `op177, resource="SPINHUMS"`
+//// - `op177, resource="SPINHUMV"`
 //// - visual / cosmetic effects
 
 //// **SPINHUMW.EFF**
@@ -26,6 +27,10 @@
 //// **SPINHUMS.EFF**
 //// - `op321, resource="SPIN823", parent_resource="*PINHUMS"`
 ////   - Clear "Slayer Change" Delayed Damage and Save/Rest block
+
+//// **SPINHUMV.EFF**
+//// - `op265, resource="SLAYER10", parent_resource="*PINHUMS"`
+////   - Clear the Slayer form variable when returning to Natural Form
 
 //// **SPWI489.SPL** => "Shapeshift: Natural Form" (forced by "Polymorph Self")
 //// - visual / audio feedback
@@ -73,7 +78,7 @@
 //// - Relevant `SPL` files: `SPIN717`, `SPIN783`, `SPIN823`, `SPIN852`
 //// - `op146, parameter2=1, timing=1, resource="SPINHUMR"` (all but the voluntary one, i.e.: `SPIN823`)
 //// - `op146, parameter2=1, timing=1, resource="SPINHUMS"` (only the voluntary one, i.e.: `SPIN823`)
-////   - "Slayer Change" (`SPIN823`) casts `SPINHUMS`, which casts `SPINHUMR` while blocking its second `EFF` (`op321`), as it would remove all the effects of `SPIN823` that are about to be applied.
+////   - "Slayer Change" (`SPIN823`) casts `SPINHUMS`, which casts `SPINHUMR` while blocking effects protected by `*PINHUMS` until the transformation is complete.
 ////     - `SPIN823` has its own leading `op321` to prevent stacking itself.
 //// - `op146, parameter2=1, timing=4, duration=0, resource="<subspell>"`
 ////     - That `0` seconds delay is meant to prevent equipped effect loss (see the IESDP for further details)
@@ -364,6 +369,7 @@ BEGIN
 		LPF "ADD_SPELL_EFFECT" INT_VAR "opcode" = 177 "target" = 2 "parameter2" = 2 STR_VAR "resource" = ~SPINHUMW~ END // Use EFF file (EA = ANYONE): Clear Magical Weapon Slot / Terminate existing Polymorph
 		PATCH_IF (GAME_IS ~bgee bg2ee eet~) BEGIN
 			LPF "ADD_SPELL_EFFECT" INT_VAR "opcode" = 177 "target" = 2 "parameter2" = 2 "timing" = 1 STR_VAR "resource" = ~SPINHUMS~ END // Use EFF file (EA = ANYONE): Clear "Slayer Change" Delayed Damage and Save/Rest block
+			LPF "ADD_SPELL_EFFECT" INT_VAR "opcode" = 177 "target" = 2 "parameter2" = 2 "timing" = 1 STR_VAR "resource" = ~SPINHUMV~ END // Use EFF file (EA = ANYONE): Clear the Slayer form variable
 			LPF "ADD_SPELL_EFFECT" INT_VAR "opcode" = 215 "target" = 2 "parameter2" = 1 "duration" = 3 STR_VAR "resource" = ~SPPOLYMP~ END // Play visual effect
 			LPF "ADD_SPELL_EFFECT" INT_VAR "opcode" = 215 "target" = 2 "parameter2" = 1 "duration" = 3 STR_VAR "resource" = ~POLYBACK~ END // Play visual effect
 		END ELSE BEGIN
@@ -403,6 +409,12 @@ BEGIN
 			WRITE_SHORT 0x2c 100 // Probability 1
 			WRITE_ASCIIE 0x30 ~%SLAYER_CHANGE_TWO%~ #8 // Resource
 			WRITE_ASCII 0x94 ~*PINHUMS~ #8 // Parent resource (Important: This specific field always needs to be in ALLCAPS!!!)
+		// Clear the Slayer form variable when returning to Natural Form
+		CREATE "EFF" ~spinhumv~
+			WRITE_LONG 0x10 265 // Effect ID: Set global variable
+			WRITE_SHORT 0x2c 100 // Probability 1
+			WRITE_ASCIIE 0x30 ~SLAYER10~ #8 // Resource
+			WRITE_ASCII 0x94 ~*PINHUMS~ #8 // Parent resource
 		// For use with "Slayer Change"
 		CREATE "SPL" ~spinhums~
 			/* Header */
