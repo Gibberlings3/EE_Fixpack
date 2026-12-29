@@ -81,7 +81,7 @@ DEFINE_PATCH_MACRO ~cd_cure_deafness~ BEGIN
   END
   DEFINE_ASSOCIATIVE_ARRAY cd_immunity_batches_extras BEGIN END // all subsidiary effects now in cure spell
   DEFINE_ASSOCIATIVE_ARRAY cd_immunity_batches_delete BEGIN 
-    240, "-10",   122, "same", "-10", "-10", "same" => 1 // remove 'deafened' portrait icon (moved to cure spell)
+    240, "-10",   112, "same", "-10", "-10", "same" => 1 // remove 'deafened' portrait icon (moved to cure spell)
   END  
 END
 
