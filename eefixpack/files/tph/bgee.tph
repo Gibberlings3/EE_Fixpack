@@ -1155,8 +1155,10 @@ WITH_SCOPE BEGIN
     BUT_ONLY
 END
 
+COPY_EXISTING ~bullet2.pro~ ~override/eefpbf.pro~ // non-AoE Bullet_Flaming clone
+ADD_PROJECTILE ~override/eefpbf.pro~
 COPY_EXISTING ~bull07.itm~ ~override~ // Bullet of Fire +1
-  LPF ALTER_HEADER INT_VAR match_type = 2 projectile = 18 END // change projectile to not be blocked by pfnm
+  LPF ALTER_HEADER INT_VAR match_type = 2 projectile = %eefpbf% END // change projectile to not be blocked by pfnm
 
 COPY_EXISTING ~bull08.itm~ ~override~ // Bullet of Ice +1
   LPF ALTER_HEADER INT_VAR match_type = 2 projectile = 17 END // change projectile to not be blocked by pfnm
